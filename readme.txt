@@ -38,6 +38,11 @@ This plugin is not an official product of the service provider; it is an indepen
 
 Developer: Kadir Er. Support: 3rkadir@gmail.com
 
+== Screenshots ==
+
+1. Trendyol sipariş listesi
+2. E-Faturam entegrasyon ayarları
+3. Fatura oluşturma ekranı
 == External services ==
 
 This plugin connects to the TY E-Faturam API to create invoices and query their status:
