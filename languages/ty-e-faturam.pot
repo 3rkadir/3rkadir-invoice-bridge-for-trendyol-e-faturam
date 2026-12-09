@@ -481,7 +481,7 @@ msgstr ""
 msgid "Ödeme Sayfası Alanları"
 msgstr ""
 
-msgid "Klasik ödeme sayfasına Bireysel / Kurumsal seçimi ile Vergi No / TCKN ve Vergi Dairesi alanlarını ekle"
+msgid "Klasik ve blok ödeme sayfasına Bireysel / Kurumsal seçimi ile Vergi No / TCKN ve Vergi Dairesi alanlarını ekle"
 msgstr ""
 
 msgid "Vergi No Meta Anahtarı"
@@ -727,4 +727,16 @@ msgid "%s sipariş için işlem yapılacak. Devam edilsin mi?"
 msgstr ""
 
 msgid "Seçilmedi"
+msgstr ""
+
+msgid "Fatura türü seçin"
+msgstr ""
+
+msgid "TC Kimlik No / Vergi No"
+msgstr ""
+
+msgid "Vergi Dairesi (kurumsal faturada zorunlu)"
+msgstr ""
+
+msgid "E-Faturam menüsü"
 msgstr ""

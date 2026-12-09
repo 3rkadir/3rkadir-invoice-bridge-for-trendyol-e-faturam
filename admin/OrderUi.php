@@ -169,7 +169,7 @@ class OrderUi
      */
     public function handleBulk(string $redirect, string $action, array $ids): string
     {
-        if (!in_array($action, self::BULK_ACTIONS, true) || !current_user_can('manage_woocommerce')) {
+        if (!in_array($action, self::BULK_ACTIONS, true) || !\TYEfaturam\Settings::userCan()) {
             return $redirect;
         }
 

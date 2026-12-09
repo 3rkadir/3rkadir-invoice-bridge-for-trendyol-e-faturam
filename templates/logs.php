@@ -15,7 +15,8 @@ defined('ABSPATH') || exit;
 $ty_e_faturam_purged = isset($_GET['purged']) && sanitize_text_field(wp_unslash($_GET['purged'])) === '1';
 ?>
 <div class="wrap tef-wrap">
-    <h1><?php echo esc_html__('TY E-Faturam — Loglar', 'ty-e-faturam'); ?></h1>
+    <?php \TYEfaturam\Admin\Admin::header(__('Loglar', 'ty-e-faturam')); ?>
+    <div class="tef-body">
 
     <?php if ($ty_e_faturam_purged) : ?>
         <div class="notice notice-success is-dismissible"><p><?php echo esc_html__('Loglar temizlendi.', 'ty-e-faturam'); ?></p></div>
@@ -91,4 +92,5 @@ $ty_e_faturam_purged = isset($_GET['purged']) && sanitize_text_field(wp_unslash(
             <?php echo esc_html__('Tüm Logları Temizle', 'ty-e-faturam'); ?>
         </button>
     </form>
+    </div>
 </div>

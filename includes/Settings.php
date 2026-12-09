@@ -154,6 +154,21 @@ class Settings
         return is_array($statuses) ? array_values($statuses) : [];
     }
 
+    /**
+     * Eklenti ekranlarını yönetebilir mi? Mağaza yöneticisi (manage_woocommerce) veya site yöneticisi
+     * (manage_options). Bazı sitelerde yönetici rolünde manage_woocommerce yetkisi bulunmayabilir.
+     */
+    public static function userCan(): bool
+    {
+        return current_user_can('manage_woocommerce') || current_user_can('manage_options');
+    }
+
+    /** Menü ve ayar kaydı için mevcut kullanıcının sahip olduğu yetki. */
+    public static function capability(): string
+    {
+        return current_user_can('manage_woocommerce') ? 'manage_woocommerce' : 'manage_options';
+    }
+
     public static function register(): void
     {
         register_setting(self::GROUP, self::OPTION, [
@@ -162,7 +177,7 @@ class Settings
             'default'           => self::defaults(),
         ]);
         add_filter('option_page_capability_' . self::GROUP, static function (): string {
-            return 'manage_woocommerce';
+            return self::capability();
         });
     }
 

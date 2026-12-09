@@ -71,6 +71,7 @@ final class Plugin
 
         (new Cron($service, $repo, $logger))->register();
         (new Checkout())->register();
+        (new BlockCheckout())->register();
         (new CustomerInvoice($repo, $service))->register();
         (new OrderInfo(new OrderMapper()))->register();
 

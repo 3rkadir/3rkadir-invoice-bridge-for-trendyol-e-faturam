@@ -33,7 +33,7 @@ class Ajax
 
     private function authorize(): void
     {
-        if (!current_user_can('manage_woocommerce')) {
+        if (!\TYEfaturam\Settings::userCan()) {
             wp_send_json_error(['message' => __('Bu işlem için yetkiniz yok.', 'ty-e-faturam')], 403);
         }
     }

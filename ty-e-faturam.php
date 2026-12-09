@@ -3,7 +3,7 @@
  * Plugin Name:       TY E-Faturam
  * Plugin URI:        https://developers.trendyolefaturam.com/docs
  * Description:       Creates e-Invoices / e-Archive invoices from store orders, automatically or manually, using the TY E-Faturam API.
- * Version:           1.4.7
+ * Version:           1.5.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Kadir Er
@@ -20,7 +20,7 @@ defined('ABSPATH') || exit;
  * @author Kadir Er <3rkadir@gmail.com>
  */
 
-define('TY_E_FATURAM_VERSION', '1.4.3');
+define('TY_E_FATURAM_VERSION', '1.5.1');
 define('TY_E_FATURAM_FILE', __FILE__);
 define('TY_E_FATURAM_DIR', plugin_dir_path(__FILE__));
 define('TY_E_FATURAM_URL', plugin_dir_url(__FILE__));

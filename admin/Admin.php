@@ -28,14 +28,14 @@ class Admin
 
     public function menu(): void
     {
-        $cap = 'manage_woocommerce';
+        $cap = Settings::capability();
         add_menu_page(
             __('TY E-Faturam', 'ty-e-faturam'),
             __('TY E-Faturam', 'ty-e-faturam'),
             $cap,
             'tef',
             [$this, 'pageSettings'],
-            'dashicons-media-spreadsheet',
+            self::menuIcon(),
             56
         );
         add_submenu_page('tef', __('Genel Ayarlar', 'ty-e-faturam'), __('Genel Ayarlar', 'ty-e-faturam'), $cap, 'tef', [$this, 'pageSettings']);
@@ -109,9 +109,62 @@ class Admin
         return $links;
     }
 
+
+    /** Sol menü için tek renkli 3R simgesi (WordPress tema rengine göre boyanır). */
+    private static function menuIcon(): string
+    {
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="#a7aaad" d="M1 3h7v2H1zM1 9h7v2H1zM1 15h7v2H1zM6 3h2v14H6zM11 3h2v14h-2zM11 3h7v2h-7zM11 9h7v2h-7zM16 3h2v8h-2zM14 11h2.5l3.5 6h-2.5z"/></svg>';
+        return 'data:image/svg+xml;base64,' . base64_encode($svg); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+    }
+
+    /** Renkli 3R logosu (üst bar). */
+    private static function logoSvg(): string
+    {
+        return '<svg class="tef-logo" width="46" height="46" viewBox="0 0 46 46" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3R">'
+            . '<defs><linearGradient id="tefLogoBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d37a"/><stop offset="0.55" stop-color="#e0a93b"/><stop offset="1" stop-color="#b9791b"/></linearGradient></defs>'
+            . '<rect x="1" y="1" width="44" height="44" rx="12" fill="url(#tefLogoBg)"/>'
+            . '<rect x="1" y="1" width="44" height="22" rx="12" fill="#ffffff" opacity="0.18"/>'
+            . '<text x="23" y="30" text-anchor="middle" font-family="Inter,\'Segoe UI\',Arial,sans-serif" font-size="19" font-weight="800" letter-spacing="-0.5" fill="#1b1340">3R</text>'
+            . '</svg>';
+    }
+
+    /**
+     * Eklenti sayfalarının ortak, renkli üst barı: 3R logosu, başlık ve gezinme sekmeleri.
+     */
+    public static function header(string $title): void
+    {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $current = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : 'tef';
+        $tabs = [
+            'tef'         => __('Genel Ayarlar', 'ty-e-faturam'),
+            'tef-pending' => __('Bekleyen Faturalar', 'ty-e-faturam'),
+            'tef-sent'    => __('Gönderilmiş Faturalar', 'ty-e-faturam'),
+            'tef-logs'    => __('Loglar', 'ty-e-faturam'),
+        ];
+        ?>
+        <div class="tef-header">
+            <div class="tef-header__top">
+                <span class="tef-header__logo"><?php echo self::logoSvg(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- statik SVG ?></span>
+                <div class="tef-header__brand">
+                    <span class="tef-header__name">TY E-Faturam</span>
+                    <span class="tef-header__page"><?php echo esc_html($title); ?></span>
+                </div>
+                <span class="tef-header__version">v<?php echo esc_html(TY_E_FATURAM_VERSION); ?></span>
+            </div>
+            <nav class="tef-header__nav" aria-label="<?php echo esc_attr__('E-Faturam menüsü', 'ty-e-faturam'); ?>">
+                <?php foreach ($tabs as $slug => $label) : ?>
+                    <a class="tef-header__tab<?php echo $slug === $current ? ' is-active' : ''; ?>" href="<?php echo esc_url(admin_url('admin.php?page=' . $slug)); ?>"<?php echo $slug === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html($label); ?></a>
+                <?php endforeach; ?>
+            </nav>
+        </div>
+        <h1 class="screen-reader-text"><?php echo esc_html($title); ?></h1>
+        <hr class="wp-header-end">
+        <?php
+    }
+
     private function render(string $template, array $vars = []): void
     {
-        if (!current_user_can('manage_woocommerce')) {
+        if (!\TYEfaturam\Settings::userCan()) {
             wp_die(esc_html__('Bu sayfaya erişim yetkiniz yok.', 'ty-e-faturam'));
         }
         $file = TY_E_FATURAM_DIR . 'templates/' . $template . '.php';
@@ -212,7 +265,7 @@ class Admin
     public function purgeLogs(): void
     {
         check_admin_referer('tef_purge_logs');
-        if (!current_user_can('manage_woocommerce')) {
+        if (!\TYEfaturam\Settings::userCan()) {
             wp_die(esc_html__('Bu işlem için yetkiniz yok.', 'ty-e-faturam'));
         }
         $this->logger->purge();
@@ -224,7 +277,7 @@ class Admin
     {
         $orderId = isset($_GET['order_id']) ? absint(wp_unslash($_GET['order_id'])) : 0;
         check_admin_referer('tef_pdf_' . $orderId);
-        if (!current_user_can('manage_woocommerce')) {
+        if (!\TYEfaturam\Settings::userCan()) {
             wp_die(esc_html__('Bu işlem için yetkiniz yok.', 'ty-e-faturam'));
         }
 

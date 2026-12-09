@@ -15,7 +15,8 @@ use TYEfaturam\InvoiceRepository;
 defined('ABSPATH') || exit;
 ?>
 <div class="wrap tef-wrap">
-    <h1><?php echo esc_html__('Gönderilmiş Faturalar', 'ty-e-faturam'); ?></h1>
+    <?php \TYEfaturam\Admin\Admin::header(__('Gönderilmiş Faturalar', 'ty-e-faturam')); ?>
+    <div class="tef-body">
 
     <form method="get" class="tef-filter">
         <input type="hidden" name="page" value="tef-sent">
@@ -80,4 +81,5 @@ defined('ABSPATH') || exit;
             ?>
         </div></div>
     <?php endif; ?>
+    </div>
 </div>

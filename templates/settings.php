@@ -21,7 +21,8 @@ $ty_e_faturam_autoRows = [
 ];
 ?>
 <div class="wrap tef-wrap">
-    <h1><?php echo esc_html__('TY E-Faturam — Genel Ayarlar', 'ty-e-faturam'); ?></h1>
+    <?php \TYEfaturam\Admin\Admin::header(__('Genel Ayarlar', 'ty-e-faturam')); ?>
+    <div class="tef-body">
     <?php settings_errors(); ?>
 
     <form method="post" action="<?php echo esc_url(admin_url('options.php')); ?>">
@@ -135,7 +136,7 @@ $ty_e_faturam_autoRows = [
             <tr>
                 <th scope="row"><?php echo esc_html__('Ödeme Sayfası Alanları', 'ty-e-faturam'); ?></th>
                 <td>
-                    <label><input type="checkbox" name="<?php echo esc_attr($ty_e_faturam_opt); ?>[checkout_fields]" value="yes" <?php checked($s['checkout_fields'], 'yes'); ?>> <?php echo esc_html__('Klasik ödeme sayfasına Bireysel / Kurumsal seçimi ile Vergi No / TCKN ve Vergi Dairesi alanlarını ekle', 'ty-e-faturam'); ?></label>
+                    <label><input type="checkbox" name="<?php echo esc_attr($ty_e_faturam_opt); ?>[checkout_fields]" value="yes" <?php checked($s['checkout_fields'], 'yes'); ?>> <?php echo esc_html__('Klasik ve blok ödeme sayfasına Bireysel / Kurumsal seçimi ile Vergi No / TCKN ve Vergi Dairesi alanlarını ekle', 'ty-e-faturam'); ?></label>
                 </td>
             </tr>
             <tr>
@@ -260,4 +261,5 @@ $ty_e_faturam_autoRows = [
     </p>
     <p id="tef-lookup-result" class="tef-msg tef-block"></p>
     <pre id="tef-lookup-detail" class="tef-pre" hidden></pre>
+    </div>
 </div>

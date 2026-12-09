@@ -84,7 +84,7 @@ class CustomerInvoice
         // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
         $order = $orderId > 0 ? wc_get_order($orderId) : false;
-        $isManager = current_user_can('manage_woocommerce');
+        $isManager = \TYEfaturam\Settings::userCan();
         if (
             !$order instanceof \WC_Order
             || (!$isManager && ($key === '' || !hash_equals((string) $order->get_order_key(), $key)))
@@ -236,7 +236,7 @@ class CustomerInvoice
     {
         $orderId = isset($_GET['order_id']) ? absint(wp_unslash($_GET['order_id'])) : 0;
         check_admin_referer('tef_mail_' . $orderId);
-        if (!current_user_can('manage_woocommerce')) {
+        if (!\TYEfaturam\Settings::userCan()) {
             wp_die(esc_html__('Bu işlem için yetkiniz yok.', 'ty-e-faturam'));
         }
 

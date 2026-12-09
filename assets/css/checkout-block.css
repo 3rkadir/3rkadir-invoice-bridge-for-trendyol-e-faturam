@@ -1,0 +1,21 @@
+/* TY E-Faturam: blok ödeme sayfası. Anahtar (toggle) stilleri checkout.css'ten gelir. */
+.tef-invoice-fields--block {
+    margin: 24px 0;
+}
+
+.tef-invoice-fields--block .tef-block-title {
+    margin: 0 0 16px;
+}
+
+.tef-invoice-fields--block .tef-toggle-row {
+    margin-bottom: 20px;
+}
+
+.tef-invoice-fields--block .tef-block-field {
+    margin-top: 16px;
+}
+
+.tef-invoice-fields--block .tef-block-field input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+}

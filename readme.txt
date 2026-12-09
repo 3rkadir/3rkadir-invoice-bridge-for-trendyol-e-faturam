@@ -1,27 +1,17 @@
 === TY E-Faturam ===
-Contributors: 3rkadir
-Tags: e-invoice, e fatura, earşiv, efatura, e fatura eklentisi
+Contributors: kadirer
+Tags: e-invoice, e-archive, invoice, turkey, orders
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.4.7
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-TY E-Faturam API’sini kullanarak mağaza siparişlerinden e-Fatura / e-Arşiv faturası oluşturur, gönderilmeden önce onay isteyen bir taslak modu vardır.
+Creates e-Invoices / e-Archive invoices from store orders using the TY E-Faturam API, with a draft mode that asks for approval before sending.
 
 == Description ==
 
-Bu eklenti, hizmet sağlayıcının resmi bir ürünü değildir; TY E-Faturam API'sini kullanan bağımsız bir entegrasyondur.
-
-* Oturum açma ve erişim belirteci önbelleğe alma (Geçici Veri API'si); Şirket Kimliği ve Kullanıcı Kimliği belirteçten okunur.
-* E-Fatura/e-Arşiv türünü otomatik olarak belirlemek için mükellef sorgulama
-* **Taslak modu:** Faturalar önce taslak olarak kaydedilir ve "Onayla ve Gönder" ile gönderilir
-* Sipariş listesinde "Fatura" sütunu ve sipariş ekranında meta kutusu (AJAX)
-* Bekleyen/gönderilen fatura listeleri ve filtrelenebilir API kayıtları (30 gün saklanır)
-* ** Müşteri erişimi: ** Hesabım> Siparişler altındaki ve sipariş ayrıntıları sayfasındaki "Fatura (PDF)" düğmesi; PDF siteniz üzerinden yayınlanır ve sipariş anahtarı ile korunur
-* ** Müşteri e-postası: ** fatura tamamlandığında isteğe bağlı olarak indirme bağlantısı veya ekli PDF içeren bir e-posta gönderir; sipariş ekranından manuel olarak da gönderilebilir
-* ** Toplu faturalama: ** siparişler listesindeki toplu işlemler (faturalar oluşturun, taslakları onaylayın ve gönderin, siparişleri kontrol edin).
 This plugin is not an official product of the service provider; it is an independent integration that uses the TY E-Faturam API.
 
 * Sign-in and access token caching (Transients API); Company ID and User ID are read from the token
@@ -38,11 +28,6 @@ This plugin is not an official product of the service provider; it is an indepen
 
 Developer: Kadir Er. Support: 3rkadir@gmail.com
 
-== Screenshots ==
-
-1. Trendyol sipariş listesi
-2. E-Faturam entegrasyon ayarları
-3. Fatura oluşturma ekranı
 == External services ==
 
 This plugin connects to the TY E-Faturam API to create invoices and query their status:
@@ -64,7 +49,7 @@ Service provider: TY E-Faturam, https://developers.trendyolefaturam.com/docs
 == Frequently Asked Questions ==
 
 = Where does the tax number come from? =
-From the meta key set in the settings (default `_billing_tax_number`). On the classic checkout page, above the order notes, the plugin can add an Individual / Corporate choice: Individual shows a National ID field pre-filled with the default value from the settings (the customer can change it), Corporate shows Tax No / National ID and Tax Office fields. These fields do not appear on the block-based checkout.
+From the meta key set in the settings (default `_billing_tax_number`). On the classic checkout page, above the order notes, the plugin can add an Individual / Corporate choice: Individual shows a National ID field pre-filled with the default value from the settings (the customer can change it), Corporate shows Tax No / National ID and Tax Office fields. The block-based checkout gets the same Individual / Corporate toggle (same colors) and fields, validated with the same rules; the values are saved to the same order meta keys, so invoicing works identically.
 
 = Can I change the endpoint paths? =
 Yes. Under Settings > Advanced, or with the `ty_e_faturam_endpoint_paths` / `ty_e_faturam_invoice_payload` filters.
@@ -73,6 +58,13 @@ Yes. Under Settings > Advanced, or with the `ty_e_faturam_endpoint_paths` / `ty_
 When the plugin is deleted, tables and settings are removed only if "Delete Data on Uninstall" is selected.
 
 == Changelog ==
+
+= 1.5.1 =
+* Fix: "Sorry, you are not allowed to access this page" on the settings menu when the administrator role lacks the shop manager capability; site administrators (manage_options) are now accepted too.
+* New premium admin header with 3R logo, colored top bar and tab navigation on all plugin pages; 3R menu icon.
+
+= 1.5.0 =
+* Block-based checkout support: the same Individual / Corporate toggle (colors configurable in Settings) with National ID (Individual) or Tax No / National ID and Tax Office (Corporate) fields, validated server-side. Classic checkout code is unchanged.
 
 = 1.4.3 =
 * The invoice details chosen at checkout (Individual / Corporate, National ID or Tax No, Tax Office) are now shown on the admin order screen (and editable there), on the customer order pages and in order emails.

@@ -483,8 +483,8 @@ msgstr "e-Archive Prefix"
 msgid "Ödeme Sayfası Alanları"
 msgstr "Checkout Fields"
 
-msgid "Klasik ödeme sayfasına Bireysel / Kurumsal seçimi ile Vergi No / TCKN ve Vergi Dairesi alanlarını ekle"
-msgstr "Add Tax No / National ID and Tax Office fields to the classic checkout page"
+msgid "Klasik ve blok ödeme sayfasına Bireysel / Kurumsal seçimi ile Vergi No / TCKN ve Vergi Dairesi alanlarını ekle"
+msgstr "Add Tax No / National ID and Tax Office fields to the classic and block checkout pages"
 
 msgid "Vergi No Meta Anahtarı"
 msgstr "Tax No Meta Key"
@@ -730,3 +730,15 @@ msgstr "The action will run for %s orders. Continue?"
 
 msgid "Seçilmedi"
 msgstr "Not selected"
+
+msgid "Fatura türü seçin"
+msgstr "Select invoice type"
+
+msgid "TC Kimlik No / Vergi No"
+msgstr "National ID / Tax No"
+
+msgid "Vergi Dairesi (kurumsal faturada zorunlu)"
+msgstr "Tax Office (required for corporate invoices)"
+
+msgid "E-Faturam menüsü"
+msgstr "E-Faturam menu"

@@ -12,7 +12,8 @@
 defined('ABSPATH') || exit;
 ?>
 <div class="wrap tef-wrap">
-    <h1><?php echo esc_html__('Bekleyen Faturalar', 'ty-e-faturam'); ?></h1>
+    <?php \TYEfaturam\Admin\Admin::header(__('Bekleyen Faturalar', 'ty-e-faturam')); ?>
+    <div class="tef-body">
 
     <h2><?php echo esc_html__('Faturası oluşturulmamış veya hatalı siparişler', 'ty-e-faturam'); ?></h2>
     <p class="tef-bulk-bar">
@@ -101,4 +102,5 @@ defined('ABSPATH') || exit;
         <?php endif; ?>
         </tbody>
     </table>
+    </div>
 </div>
